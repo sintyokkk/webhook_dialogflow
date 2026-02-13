@@ -1,0 +1,40 @@
+const express = require("express");
+const bodyParser = require("body-parser");
+
+const app = express();
+app.use(bodyParser.json());
+
+const jadwal = {
+  monday: [
+    { jam: "07:00", mapel: "Matematika" },
+    { jam: "09:00", mapel: "Bahasa Indonesia" }
+  ],
+  tuesday: [
+    { jam: "07:00", mapel: "IPA" },
+    { jam: "09:00", mapel: "IPS" }
+  ]
+};
+
+app.post("/webhook", (req, res) => {
+  const date = req.body.queryResult.parameters.date;
+  const hari = new Date(date).toLocaleDateString("en-US", { weekday: 'long' }).toLowerCase();
+
+  const data = jadwal[hari];
+
+  if (data) {
+    let responseText = `Jadwal hari ${hari}:\n`;
+    data.forEach(item => {
+      responseText += `${item.jam} - ${item.mapel}\n`;
+    });
+
+    res.json({
+      fulfillmentText: responseText
+    });
+  } else {
+    res.json({
+      fulfillmentText: "Tidak ada jadwal untuk hari ini."
+    });
+  }
+});
+
+app.listen(3000, () => console.log("Server berjalan"));
