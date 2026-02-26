@@ -6,15 +6,30 @@ app.use(bodyParser.json());
 
 const jadwal = {
   monday: [
-    { jam: "07:00", mapel: "Matematika" },
-    { jam: "09:00", mapel: "Bahasa Indonesia" }
-  ],
-  tuesday: [
-    { jam: "07:00", mapel: "IPA" },
-    { jam: "09:00", mapel: "IPS" }
-  ]
-};
+    { jam: "08:10", mapel: "bahasa bali" },
+    { jam: "`10:40", mapel: "ipas" 
+    { jam: "14:20", mapel: "bahasa indonesia" },
 
+  tuesday: [
+    { jam: "07:30", mapel: "pjok" },
+    { jam: "09:30", mapel: "dda" }
+    { jam: "14:20", mapel: "matematika" },
+    
+  wednesday: [
+    { jam: "07:30", mapel: "ppkn" }
+    { jam: "08:50", mapel: "matematika" }
+    { jam: "10:40", mapel: "seni budaya" }
+    { jam: "12:00", mapel: "sejarah" }
+    { jam: "13:40", mapel: "bk" }
+    { jam: "14:20", mapel: "bahasa indonesia" }
+  thursday: [
+    { jam: "07:30", mapel: "kka" },
+    { jam: "08:50", mapel: "dda" }
+    { jam: "13:40", mapel: "agama" }
+  friday: [
+    { jam: "07:30", mapel: "informatika" },
+    { jam: "11:20", mapel: "bahasa inggris" }
+  
 app.post("/webhook", (req, res) => {
   const date = req.body.queryResult.parameters.date;
   const hari = new Date(date).toLocaleDateString("en-US", { weekday: 'long' }).toLowerCase();
